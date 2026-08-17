@@ -40,7 +40,13 @@ internal static class PathIdentity
             if (leafInfo.Exists)
             {
                 var leafTarget = leafInfo.ResolveLinkTarget(returnFinalTarget: true);
-                if (leafTarget != null) resolved = leafTarget.FullName;
+                if (leafTarget != null)
+                {
+                    var targetDir = Path.GetDirectoryName(leafTarget.FullName);
+                    resolved = string.IsNullOrEmpty(targetDir)
+                        ? leafTarget.FullName
+                        : Path.Combine(ResolveDirectory(targetDir, 0), Path.GetFileName(leafTarget.FullName));
+                }
             }
             return resolved;
         }
